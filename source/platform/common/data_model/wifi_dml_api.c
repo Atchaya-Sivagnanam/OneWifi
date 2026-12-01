@@ -1596,8 +1596,10 @@ acl_entry_t *get_macfilter_entry(wifi_vap_info_t *vap_info, uint32_t acl_entry_i
 
     hash_map_t **acl_device_map = (hash_map_t **)get_acl_hash_map(vap_info);
     queue_t **acl_new_entry_queue = (queue_t **)get_acl_new_entry_queue(vap_info);
-    if (*acl_new_entry_queue == NULL) {
-        *acl_new_entry_queue = queue_create();
+    if ((acl_device_map == NULL) || (acl_new_entry_queue == NULL)) {
+        wifi_util_error_print(WIFI_DMCLI, "%s:%d ACL containers are unavailable\n", __func__,
+            __LINE__);
+        return NULL;
     }
 
     if (*acl_device_map != NULL) {
@@ -1608,7 +1610,7 @@ acl_entry_t *get_macfilter_entry(wifi_vap_info_t *vap_info, uint32_t acl_entry_i
         count_queue = queue_count(*acl_new_entry_queue);
     }
 
-    if (acl_entry_index > (count_hash + count_queue)) {
+    if (acl_entry_index >= (count_hash + count_queue)) {
         wifi_util_error_print(WIFI_DMCLI, "%s:%d Wrong acl_entry_index\n", __func__, __LINE__);
         return NULL;
     }
