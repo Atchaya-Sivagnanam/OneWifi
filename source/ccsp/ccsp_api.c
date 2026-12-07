@@ -42,7 +42,7 @@ void CcspTraceEmergencyRdkb(char *format, ...)
     va_start(args, format);
     char *buffer = vstrfmt(format, args);
     if (buffer) {
-        CcspTraceEmergency((buffer));
+        CcspTraceEmergency(("%s", buffer));
         free(buffer);
     }
     va_end(args);
@@ -54,7 +54,7 @@ void CcspTraceAlertRdkb(char *format, ...)
     va_start(args, format);
     char *buffer = vstrfmt(format, args);
     if (buffer) {
-        CcspTraceAlert((buffer));
+        CcspTraceAlert(("%s", buffer));
         free(buffer);
     }
     va_end(args);
@@ -66,7 +66,7 @@ void CcspTraceCriticalRdkb(char *format, ...)
     va_start(args, format);
     char *buffer = vstrfmt(format, args);
     if (buffer) {
-        CcspTraceCritical((buffer));
+        CcspTraceCritical(("%s", buffer));
         free(buffer);
     }
     va_end(args);
@@ -78,7 +78,7 @@ void CcspTraceErrorRdkb(char *format, ...)
     va_start(args, format);
     char *buffer = vstrfmt(format, args);
     if (buffer) {
-        CcspTraceError((buffer));
+        CcspTraceError(("%s", buffer));
         free(buffer);
     }
     va_end(args);
@@ -90,7 +90,7 @@ void CcspTraceWarningRdkb(char *format, ...)
     va_start(args, format);
     char *buffer = vstrfmt(format, args);
     if (buffer) {
-        CcspTraceWarning((buffer));
+        CcspTraceWarning(("%s", buffer));
         free(buffer);
     }
     va_end(args);
@@ -102,7 +102,7 @@ void CcspTraceNoticeRdkb(char *format, ...)
     va_start(args, format);
     char *buffer = vstrfmt(format, args);
     if (buffer) {
-        CcspTraceNotice((buffer));
+        CcspTraceNotice(("%s", buffer));
         free(buffer);
     }
     va_end(args);
@@ -114,7 +114,7 @@ void CcspTraceInfoRdkb(char *format, ...)
     va_start(args, format);
     char *buffer = vstrfmt(format, args);
     if (buffer) {
-        CcspTraceInfo((buffer));
+        CcspTraceInfo(("%s", buffer));
         free(buffer);
     }
     va_end(args);
@@ -126,7 +126,7 @@ void CcspTraceDebugRdkb(char *format, ...)
     va_start(args, format);
     char *buffer = vstrfmt(format, args);
     if (buffer) {
-        CcspTraceDebug((buffer));
+        CcspTraceDebug(("%s", buffer));
         free(buffer);
     }
     va_end(args);
